@@ -14,14 +14,14 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
       payload.logger.info(`Revalidando página en la ruta: ${path}`)
   
       revalidatePath(path)
-      revalidateTag('pages-sitemap')
+      revalidateTag('pages-sitemap', { expire: 0 })
   
       // Si la página tenía un slug anterior diferente, también revalidarlo
       if (previousDoc && previousDoc.slug !== doc.slug) {
         const oldPath = previousDoc.slug === 'home' ? '/' : `/${previousDoc.slug}`
         payload.logger.info(`Revalidando ruta anterior: ${oldPath}`)
         revalidatePath(oldPath)
-        revalidateTag('pages-sitemap')
+        revalidateTag('pages-sitemap', { expire: 0 })
       }
     }
     return doc
@@ -32,7 +32,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Page> = ({ doc, req: { 
   if (!context.disableRevalidate) {
     const path = doc?.slug === 'home' ? '/' : `/${doc?.slug}`
     revalidatePath(path)
-    revalidateTag('pages-sitemap')
+    revalidateTag('pages-sitemap', { expire: 0 })
   }
 
   return doc
