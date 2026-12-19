@@ -61,6 +61,8 @@ const Carousel = ({ images }) => {
             width={0}
             height={0}
             sizes="100vw"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : undefined}
             style={{ width: '100%', height: 'auto', flexShrink: 0, objectFit: 'cover' }}
             onError={() => handleImageError(index)}
           />

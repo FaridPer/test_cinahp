@@ -3,6 +3,11 @@ import { fetchPostById, extractImageFromContent } from '@/app/(front-end)/notici
 import Image from 'next/image';
 import './noticias.css';
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const NoticiaIndividual = async ({ params }) => {
   const { id } = params; // Obtiene el ID desde los parámetros
   const post = await fetchPostById(id); // Llama a la función con el ID

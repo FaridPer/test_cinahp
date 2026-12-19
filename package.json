@@ -10,42 +10,47 @@
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
   },
   "dependencies": {
-    "@payloadcms/db-vercel-postgres": "^3.25.0",
-    "@payloadcms/next": "latest",
-    "@payloadcms/payload-cloud": "latest",
-    "@payloadcms/plugin-form-builder": "^3.25.0",
-    "@payloadcms/richtext-lexical": "^3.25.0",
-    "@payloadcms/storage-vercel-blob": "^3.25.0",
+    "@payloadcms/db-vercel-postgres": "^3.97.0",
+    "@payloadcms/next": "^3.97.0",
+    "@payloadcms/payload-cloud": "^3.97.0",
+    "@payloadcms/plugin-form-builder": "^3.97.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
+    "@payloadcms/storage-vercel-blob": "^3.97.0",
     "@vercel/postgres": "^0.10.0",
     "cheerio": "^1.0.0",
     "cross-env": "^7.0.3",
     "font-awesome": "^4.7.0",
     "graphql": "^16.10.0",
-    "next": "15.1.5",
-    "payload": "latest",
+    "next": "16.5.3",
+    "payload": "^3.97.0",
     "pnpm": "^10.8.1",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-hook-form": "^7.54.2",
     "react-icons": "^5.5.0",
     "sharp": "0.32.6"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.0",
     "@types/node": "^22.13.8",
-    "@types/react": "19.0.7",
-    "@types/react-dom": "19.0.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "eslint": "^9.21.0",
-    "eslint-config-next": "15.1.5",
+    "eslint-config-next": "16.5.3",
     "prettier": "^3.5.3",
     "typescript": "5.7.3"
   },
   "engines": {
     "node": "^18.20.2 || >=20.9.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/react": "19.3.4",
+      "@types/react-dom": "19.3.0"
+    }
   }
 }

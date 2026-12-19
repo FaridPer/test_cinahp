@@ -7,6 +7,11 @@ import NewsMod from '@/modulos/NewsMod'
 
 import { RenderBlocks } from '@/utils/RenderBlocks'
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const queryPageBySlug = cache(async ({ slug }) => {
   const parsedSlug = decodeURIComponent(slug)
   const payload = await getPayload({ config })
